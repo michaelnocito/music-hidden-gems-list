@@ -8081,6 +8081,31 @@ thead th{background:var(--card2)}
 /* reduced motion v01 (2026-12-21): no card tilt and no 3D art hover motion when the visitor asks for less motion, even if the setting changes after the page loads. */
 @media (prefers-reduced-motion:reduce){html [data-tilt],html [data-sm-tilt],html a.tool[style*="perspective"],html .art3d{transform:none!important}}
 </style><!-- soft-modern:end -->
+<style id="header-fit">
+/* header fit v01 (2026-12-26): the list shows on arrival. Same header, less height; how an item qualifies opens with one tap. */
+header.hero{padding:16px 20px 14px}
+.hero .smart{margin:0 0 6px!important}
+.hero .smart img{width:44px!important;height:44px!important}
+.hero .eyebrow{margin-bottom:10px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:8px}
+.hero p.sub{font-size:clamp(15px,1.6vw,18px);margin-bottom:12px;max-width:760px}
+.stats{gap:10px;margin:4px auto}
+.stat{padding:8px 16px;min-width:0}
+.stat .num{font-size:20px}
+details.method{margin-top:12px;padding:0 20px!important}
+details.method>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;cursor:pointer;font-weight:700;color:#fff;list-style:none}
+details.method>summary::-webkit-details-marker{display:none}
+details.method>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details.method[open]>summary::after{transform:rotate(-135deg)}
+details.method[open]{padding-bottom:16px!important}
+@media (max-width:560px){
+  header.hero{padding:10px 14px 10px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .stat{padding:8px 4px}
+  .stat .num{font-size:16px}
+  .stat .lbl{font-size:12px;line-height:1.25;letter-spacing:0;text-transform:none}
+}
+</style>
 </head>
 <body>
 <a class="sn-skip" href="#main">Skip to content</a>
@@ -8098,9 +8123,8 @@ thead th{background:var(--card2)}
       <div class="stat"><div class="num">500</div><div class="lbl">Top picks · 262 artists</div></div>
       <div class="stat"><div class="num">70/30</div><div class="lbl">Gem Score weighting</div></div>
     </div>
-    <div class="method">
-      <b>How a song qualifies:</b> it's by an artist with <span class="crit">a Top 40 hit on the Billboard Hot 100</span> (1958–2026) — but this track <b>never charted at all</b>. It kept a modest audience (1,000–200,000 Last.fm listeners) with high <b>devotion</b>: 6+ plays per listener from the people who found it. <b>Gem Score = 70% devotion percentile + 30% audience percentile.</b> Devotion carries the weight: a small, obsessed audience beats a large, casual one. Of 7,574 gems that cleared the bar, <b>here are the top 500 — max three per artist</b>, so no act floods the list. Sort by Gem Score, devotion, or listeners; filter by decade and genre. The limitations (why the list skews modern, why some genres are fan jokes) are spelled out <a href="#about">below</a>.
-    </div>
+    <details class="method"><summary>How a song qualifies</summary> It's by an artist with <span class="crit">a Top 40 hit on the Billboard Hot 100</span> (1958–2026) — but this track <b>never charted at all</b>. It kept a modest audience (1,000–200,000 Last.fm listeners) with high <b>devotion</b>: 6+ plays per listener from the people who found it. <b>Gem Score = 70% devotion percentile + 30% audience percentile.</b> Devotion carries the weight: a small, obsessed audience beats a large, casual one. Of 7,574 gems that cleared the bar, <b>here are the top 500 — max three per artist</b>, so no act floods the list. Sort by Gem Score, devotion, or listeners; filter by decade and genre. The limitations (why the list skews modern, why some genres are fan jokes) are spelled out <a href="#about">below</a>.
+    </details>
   </div>
 </header>
 
